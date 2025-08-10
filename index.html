@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-palette="original" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Sobre Mim</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google AdSense Script -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7256070240663263"
+     crossorigin="anonymous"></script>
+
+    <style>
+        /* * =============================================
+         * SISTEMA DE TEMAS E PALETAS DE CORES
+         * =============================================
+        */
+
+        /* Paleta Original (Padrão) */
+        html[data-palette="original"] {
+            --bg-primary: #023535; --bg-secondary: #015958; --bg-tertiary: #23606E;
+            --text-primary: #FACFCE; --text-secondary: #d1b0af;
+            --accent-primary: #008F8C; --accent-secondary: #00a8a5;
+        }
+        html[data-palette="original"].light {
+            --bg-primary: #FACFCE; --bg-secondary: #fce0df; --bg-tertiary: #f8d4d3;
+            --text-primary: #023535; --text-secondary: #015958;
+            --accent-primary: #23606E; --accent-secondary: #308194;
+        }
+
+        /* Paleta 2 (Roxa) */
+        html[data-palette="palette1"] {
+            --bg-primary: #0E0036; --bg-secondary: #4C264B; --bg-tertiary: #693768;
+            --text-primary: #E6D7B8; --text-secondary: #D2A391;
+            --accent-primary: #A04F62; --accent-secondary: #c9637c;
+        }
+        html[data-palette="palette1"].light {
+            --bg-primary: #E6D7B8; --bg-secondary: #fdfaf3; --bg-tertiary: #D2A391;
+            --text-primary: #0E0036; --text-secondary: #4C264B;
+            --accent-primary: #A04F62; --accent-secondary: #4C264B;
+        }
+
+        /* Paleta 3 (Vibrante) */
+        html[data-palette="palette2"] {
+            --bg-primary: #1a1a1a; --bg-secondary: #2c2c2c; --bg-tertiary: #444;
+            --text-primary: #ffffff; --text-secondary: #cccccc;
+            --accent-primary: #D9184B; --accent-secondary: #17BF90;
+        }
+        html[data-palette="palette2"].light {
+            --bg-primary: #f2f2f2; --bg-secondary: #ffffff; --bg-tertiary: #e0e0e0;
+            --text-primary: #1a1a1a; --text-secondary: #555555;
+            --accent-primary: #D9184B; --accent-secondary: #17BF90;
+        }
+        
+        /* Cores de Feedback (Comuns a todos os temas) */
+        :root {
+            --feedback-correct: #22c55e; --feedback-wrong: #ef4444; --feedback-neutral: #facc15;
+            --toast-bg: var(--feedback-wrong);
+        }
+        html.light {
+            --feedback-correct: #166534; --feedback-wrong: #b91c1c; --feedback-neutral: #eab308;
+            --toast-bg: var(--feedback-wrong);
+        }
+
+        /* * =============================================
+         * ESTILOS BASE E MATERIAL DESIGN
+         * =============================================
+        */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de fundo animado */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 1px 1px, var(--text-secondary) 1px, transparent 0);
+            background-size: 40px 40px;
+            animation: moveDots 15s linear infinite;
+            opacity: 0.05;
+            z-index: -1;
+        }
+
+        @keyframes moveDots {
+            from { background-position: 0 0; }
+            to { background-position: 40px 40px; }
+        }
+
+        .card { 
+            background-color: var(--bg-secondary); 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+        }
+        .text-title { color: var(--text-primary); }
+        .text-subtitle { color: var(--text-secondary); }
+        
+        /* Botões */
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            padding: 10px 24px;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .btn-primary { background-color: var(--accent-primary); color: white; }
+        .btn-primary:hover { background-color: var(--accent-secondary); }
+        html[data-palette='palette2'] .btn-primary:hover { background-color: #f22e2e; }
+
+        .btn-secondary { background-color: var(--bg-tertiary); color: var(--text-primary); }
+        .btn-secondary:hover { filter: brightness(1.1); }
+
+        .btn-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            padding: 0;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        /* Inputs */
+        .input-field { 
+            background-color: var(--bg-tertiary); 
+            border: 2px solid transparent;
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 12px;
+            transition: border-color 0.2s;
+        }
+        .input-field::placeholder { color: var(--text-secondary); opacity: 0.8; }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        .radio-btn {
+            height: 1.25rem; width: 1.25rem;
+            color: var(--accent-primary);
+            background-color: var(--bg-tertiary);
+            border-color: var(--text-secondary);
+        }
+        .radio-btn:checked {
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+        }
+
+        /* Estilos de transição */
+        .section-fade {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        .hidden {
+            display: none;
+        }
+
+        /* Estilos do Toaster */
+        .toast {
+            background-color: var(--toast-bg);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            transform: translateX(calc(100% + 2rem));
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Estilo para Placeholder de Anúncio */
+        .ad-placeholder {
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            width: 160px; /* Largura padrão para skyscraper ads */
+            height: 600px; /* Altura padrão para skyscraper ads */
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="w-full min-h-screen flex justify-center items-start sm:items-center gap-8 p-4">
+        
+        <!-- Anúncio Esquerdo (visível apenas em telas grandes) -->
+        <aside class="ad-placeholder hidden lg:flex items-center justify-center sticky top-4">
+            <!-- Cole o código do seu bloco de anúncios do AdSense aqui -->
+            <span>Anúncio</span>
+        </aside>
+
+        <!-- Conteúdo Principal do Quiz -->
+        <div class="w-full max-w-2xl mx-auto">
+            <!-- CABEÇALHO GLOBAL RESPONSIVO -->
+            <header class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6 px-2">
+                 <div class="text-center sm:text-left">
+                    <h1 class="text-3xl font-bold text-title">Quiz Sobre Mim</h1>
+                 </div>
+                 <!-- Controles de Tema e Paleta -->
+                 <div class="flex items-center gap-2 z-10">
+                    <div id="palette-switcher" class="flex gap-1 bg-secondary p-1 rounded-full">
+                        <button data-palette="original" class="h-6 w-6 rounded-full" style="background-color: #008F8C;"></button>
+                        <button data-palette="palette1" class="h-6 w-6 rounded-full" style="background-color: #A04F62;"></button>
+                        <button data-palette="palette2" class="h-6 w-6 rounded-full" style="background-color: #D9184B;"></button>
+                    </div>
+                    <button id="theme-toggle" class="btn-icon">
+                        <svg id="theme-toggle-dark-icon" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                        <svg id="theme-toggle-light-icon" class="h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Container das Seções do Quiz -->
+            <div id="sections-container">
+                <!-- Seção 0: Seleção de Modo de Jogo -->
+                <div id="mode-selection-section" class="card p-6 sm:p-8 rounded-2xl section-fade">
+                    <p class="text-center text-subtitle mb-8">Como vocês vão jogar?</p>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <button id="mode-individual-btn" class="w-full btn btn-primary">Jogadores Individuais</button>
+                        <button id="mode-groups-btn" class="w-full btn btn-primary">Jogar em Grupos</button>
+                    </div>
+                </div>
+
+                <!-- Seção 1: Configuração dos Jogadores/Grupos -->
+                <div id="setup-section" class="card p-6 sm:p-8 rounded-2xl section-fade hidden">
+                    <h2 id="setup-title" class="text-2xl font-bold text-center mb-2 text-title"></h2>
+                    <p id="setup-subtitle" class="text-center text-subtitle mb-8"></p>
+                    <div id="player-inputs-container" class="space-y-4"></div>
+                    <div class="flex justify-between items-center mt-6">
+                        <button id="back-to-mode-btn" class="btn btn-icon text-2xl">&larr;</button>
+                        <div class="flex items-center gap-2">
+                            <button id="add-player-btn" class="btn btn-secondary">Adicionar</button>
+                            <button id="start-creation-btn" class="btn btn-primary disabled:opacity-50 disabled:cursor-not-allowed">Criar Perguntas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 2: Criação das Perguntas -->
+                <div id="create-section" class="card p-6 sm:p-8 rounded-2xl section-fade hidden">
+                    <h2 class="text-2xl font-bold text-center mb-6 text-title">Crie as Perguntas</h2>
+                    <div id="questions-container" class="space-y-6 max-h-[60vh] overflow-y-auto p-2"></div>
+                    <div class="flex justify-between items-center mt-8">
+                         <button id="back-to-setup-btn" class="btn btn-icon text-2xl">&larr;</button>
+                        <div class="flex items-center gap-2">
+                            <button id="add-question-btn" class="btn btn-secondary">+ Nova Pergunta</button>
+                            <button id="start-game-btn" class="btn btn-primary disabled:opacity-50">Iniciar Jogo!</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 3: Jogo -->
+                <div id="play-section" class="card p-6 sm:p-8 rounded-2xl section-fade hidden">
+                    <div id="scoreboard" class="flex justify-center flex-wrap gap-x-6 gap-y-2 mb-6 text-lg"></div>
+                    <div class="bg-primary p-6 rounded-lg">
+                        <p id="turn-indicator" class="text-center text-title font-semibold mb-4 text-xl"></p>
+                        <h2 id="question-text" class="text-2xl font-bold text-center mb-8 min-h-[6rem]"></h2>
+                        <div id="answer-options" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                     <div id="feedback-message" class="text-center mt-6 font-bold text-2xl h-8"></div>
+                </div>
+
+                <!-- Seção 4: Resultados -->
+                <div id="results-section" class="card p-6 sm:p-8 rounded-2xl text-center section-fade hidden">
+                    <h2 class="text-3xl font-extrabold text-title mb-4">Fim de Jogo!</h2>
+                    <p id="winner-title" class="text-2xl font-bold mb-2"></p>
+                    <p id="winner-announcement" class="text-5xl font-black" style="color: var(--feedback-neutral);"></p>
+                    <h3 class="text-xl font-bold mb-4 mt-8">Placar Final</h3>
+                    <div id="final-scores" class="space-y-2 text-lg"></div>
+                    <button id="play-again-btn" class="mt-8 btn btn-primary text-lg">Jogar Novamente</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Anúncio Direito (visível apenas em telas grandes) -->
+        <aside class="ad-placeholder hidden lg:flex items-center justify-center sticky top-4">
+            <!-- Cole o código do seu bloco de anúncios do AdSense aqui -->
+            <span>Anúncio</span>
+        </aside>
+    </main>
+
+    <!-- Container para as notificações Toaster -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+    <script>
+        // --- LÓGICA DE TEMA E PALETA ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+        const paletteSwitcher = document.getElementById('palette-switcher');
+
+        function applyTheme(theme) {
+            if (theme === 'light') {
+                document.documentElement.classList.add('light');
+                lightIcon.classList.remove('hidden');
+                darkIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('light');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        }
+
+        function applyPalette(palette) {
+            document.documentElement.dataset.palette = palette;
+            // Adiciona um anel visual ao botão de paleta ativo
+            paletteSwitcher.querySelectorAll('button').forEach(b => {
+                b.classList.toggle('ring-2', b.dataset.palette === palette);
+                b.classList.toggle('ring-offset-2', b.dataset.palette === palette);
+                b.classList.toggle('ring-offset-bg-secondary', b.dataset.palette === palette);
+                b.classList.toggle('ring-accent-primary', b.dataset.palette === palette);
+            });
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isLight = document.documentElement.classList.toggle('light');
+            const newTheme = isLight ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+        paletteSwitcher.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                const newPalette = e.target.dataset.palette;
+                localStorage.setItem('palette', newPalette);
+                applyPalette(newPalette);
+            }
+        });
+
+        // Inicialização de Tema e Paleta
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        const savedPalette = localStorage.getItem('palette') || 'original';
+        applyTheme(savedTheme);
+        applyPalette(savedPalette);
+
+        // --- SISTEMA DE NOTIFICAÇÃO TOASTER ---
+        const toastContainer = document.getElementById('toast-container');
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.addEventListener('transitionend', () => {
+                    toast.remove();
+                });
+            }, 4000);
+        }
+
+        // --- SELETORES DE ELEMENTOS DO JOGO ---
+        const allSections = {
+            mode: document.getElementById('mode-selection-section'),
+            setup: document.getElementById('setup-section'),
+            create: document.getElementById('create-section'),
+            play: document.getElementById('play-section'),
+            results: document.getElementById('results-section')
+        };
+        
+        const modeIndividualBtn = document.getElementById('mode-individual-btn');
+        const modeGroupsBtn = document.getElementById('mode-groups-btn');
+        const backToModeBtn = document.getElementById('back-to-mode-btn');
+        const backToSetupBtn = document.getElementById('back-to-setup-btn');
+        const setupTitle = document.getElementById('setup-title');
+        const setupSubtitle = document.getElementById('setup-subtitle');
+        const playerInputsContainer = document.getElementById('player-inputs-container');
+        const addPlayerBtn = document.getElementById('add-player-btn');
+        const startCreationBtn = document.getElementById('start-creation-btn');
+        const questionsContainer = document.getElementById('questions-container');
+        const addQuestionBtn = document.getElementById('add-question-btn');
+        const startGameBtn = document.getElementById('start-game-btn');
+        const scoreboard = document.getElementById('scoreboard');
+        const turnIndicator = document.getElementById('turn-indicator');
+        const questionText = document.getElementById('question-text');
+        const answerOptions = document.getElementById('answer-options');
+        const feedbackMessage = document.getElementById('feedback-message');
+        const winnerTitle = document.getElementById('winner-title');
+        const winnerAnnouncement = document.getElementById('winner-announcement');
+        const finalScores = document.getElementById('final-scores');
+        const playAgainBtn = document.getElementById('play-again-btn');
+
+        // Estado do Jogo
+        let gameMode = 'individual', players = [], questions = [], currentQuestionIndex = 0, currentPlayerIndex = 0;
+
+        function switchView(targetId) {
+            Object.values(allSections).forEach(section => {
+                section.classList.toggle('hidden', section.id !== targetId);
+            });
+        }
+
+        // --- LÓGICA DE NAVEGAÇÃO E SETUP ---
+        modeIndividualBtn.addEventListener('click', () => { gameMode = 'individual'; setupGame(); });
+        modeGroupsBtn.addEventListener('click', () => { gameMode = 'groups'; setupGame(); });
+        backToModeBtn.addEventListener('click', () => switchView('mode-selection-section'));
+        backToSetupBtn.addEventListener('click', () => switchView('setup-section'));
+
+        function setupGame() {
+            const isIndividual = gameMode === 'individual';
+            setupTitle.textContent = isIndividual ? 'Jogadores' : 'Grupos';
+            setupSubtitle.textContent = isIndividual ? 'Quem vai jogar?' : 'Quais são os grupos?';
+            addPlayerBtn.textContent = isIndividual ? 'Adicionar Jogador' : 'Adicionar Grupo';
+            playerInputsContainer.innerHTML = ''; 
+            addPlayerInput(); addPlayerInput();
+            updateStartCreationBtnState();
+            switchView('setup-section');
+        }
+
+        function addPlayerInput() {
+            const playerCount = playerInputsContainer.children.length;
+            if (playerCount >= 8) { addPlayerBtn.disabled = true; return; }
+            const placeholderText = `${gameMode === 'individual' ? 'Nome do Jogador' : 'Nome do Grupo'} ${playerCount + 1}`;
+            const playerDiv = document.createElement('div');
+            playerDiv.className = 'flex items-center gap-2';
+            playerDiv.innerHTML = `<input type="text" placeholder="${placeholderText}" class="w-full input-field"><button onclick="removePlayer(this)" class="text-red-500 hover:text-red-400 font-bold p-2 text-2xl">&times;</button>`;
+            playerInputsContainer.appendChild(playerDiv);
+            updateStartCreationBtnState();
+        }
+
+        function removePlayer(button) {
+            button.parentElement.remove();
+            addPlayerBtn.disabled = false;
+            updatePlayerPlaceholders();
+            updateStartCreationBtnState();
+        }
+        
+        function updatePlayerPlaceholders() {
+            playerInputsContainer.querySelectorAll('input').forEach((input, index) => {
+                input.placeholder = `${gameMode === 'individual' ? 'Nome do Jogador' : 'Nome do Grupo'} ${index + 1}`;
+            });
+        }
+
+        function updateStartCreationBtnState() {
+            startCreationBtn.disabled = playerInputsContainer.children.length < 2;
+        }
+
+        addPlayerBtn.addEventListener('click', addPlayerInput);
+
+        startCreationBtn.addEventListener('click', () => {
+            players = Array.from(playerInputsContainer.querySelectorAll('input'))
+                .map(input => ({ name: input.value.trim(), score: 0 }))
+                .filter(p => p.name);
+            if (players.length < 2) {
+                showToast(`Por favor, preencha o nome de pelo menos 2 ${gameMode === 'individual' ? 'jogadores' : 'grupos'}.`);
+                return;
+            }
+            switchView('create-section');
+            if (questionsContainer.children.length === 0) addQuestionForm();
+        });
+
+        // --- LÓGICA DA CRIAÇÃO DE PERGUNTAS ---
+        function addQuestionForm() {
+            const count = questionsContainer.children.length;
+            if (count >= 10) { addQuestionBtn.disabled = true; return; }
+            const qId = Date.now();
+            const formDiv = document.createElement('div');
+            formDiv.className = 'bg-tertiary p-4 rounded-lg';
+            formDiv.innerHTML = `
+                <div class="flex justify-between items-center mb-3">
+                    <label class="font-bold text-lg text-title">Pergunta ${count + 1}</label>
+                    <button onclick="removeQuestion(this)" class="text-red-500 hover:text-red-400 font-bold p-1 text-2xl">&times;</button>
+                </div>
+                <input type="text" name="question" placeholder="Qual é a minha cor favorita?" class="w-full input-field mb-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${[0,1,2,3].map(i => `
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="correct-${qId}" value="${i}" class="radio-btn">
+                            <input type="text" name="option" placeholder="Alternativa ${i + 1}" class="w-full input-field">
+                        </div>`).join('')}
+                </div>`;
+            questionsContainer.appendChild(formDiv);
+            updateStartGameBtnState();
+        }
+        
+        function removeQuestion(button) {
+            button.closest('.bg-tertiary').remove();
+            addQuestionBtn.disabled = false;
+            questionsContainer.querySelectorAll('label').forEach((label, i) => label.textContent = `Pergunta ${i + 1}`);
+            updateStartGameBtnState();
+        }
+
+        addQuestionBtn.addEventListener('click', addQuestionForm);
+        
+        function updateStartGameBtnState() {
+             startGameBtn.disabled = questionsContainer.children.length < 1;
+        }
+
+        startGameBtn.addEventListener('click', () => {
+            const questionForms = questionsContainer.querySelectorAll('.bg-tertiary');
+            
+            if (questionForms.length === 0) {
+                showToast('Você precisa criar pelo menos uma pergunta!');
+                return;
+            }
+
+            const newQuestions = [];
+            let allFormsAreValid = true;
+
+            for (const form of questionForms) {
+                const questionInput = form.querySelector('input[name="question"]');
+                const optionInputs = form.querySelectorAll('input[name="option"]');
+                const correctRadio = form.querySelector('input[type="radio"]:checked');
+
+                const questionText = questionInput.value.trim();
+                if (!questionText) {
+                    showToast('Por favor, preencha o texto de todas as perguntas.');
+                    allFormsAreValid = false;
+                    break; 
+                }
+
+                const options = Array.from(optionInputs).map(input => input.value.trim());
+                if (options.some(opt => !opt)) {
+                    showToast('Por favor, preencha todas as quatro alternativas para cada pergunta.');
+                    allFormsAreValid = false;
+                    break;
+                }
+
+                if (!correctRadio) {
+                    showToast('Por favor, selecione uma resposta correta para cada pergunta.');
+                    allFormsAreValid = false;
+                    break;
+                }
+
+                newQuestions.push({
+                    text: questionText,
+                    options: options,
+                    correctAnswerIndex: parseInt(correctRadio.value),
+                    attemptedBy: []
+                });
+            }
+
+            if (!allFormsAreValid) {
+                return; // Para a execução se algum formulário for inválido
+            }
+            
+            // Se chegou aqui, todas as perguntas são válidas.
+            questions = newQuestions;
+            questions.sort(() => Math.random() - 0.5);
+            switchView('play-section');
+            displayCurrentQuestion();
+            updateScoreboard();
+        });
+
+        // --- LÓGICA DO JOGO ---
+        function updateScoreboard() {
+            scoreboard.innerHTML = players.map(p => `<div><span class="font-bold">${p.name}</span>: <span style="color:var(--accent-primary)">${p.score}</span></div>`).join('');
+        }
+
+        function displayCurrentQuestion() {
+            if (currentQuestionIndex >= questions.length) return endGame();
+            const question = questions[currentQuestionIndex];
+            const player = players[currentPlayerIndex];
+            turnIndicator.textContent = `Vez de ${player.name}`;
+            questionText.textContent = question.text;
+            answerOptions.innerHTML = question.options.map((option, i) => 
+                `<button class="btn btn-secondary text-left normal-case" onclick="handleAnswer(${i})">${option}</button>`
+            ).join('');
+        }
+
+        function handleAnswer(selectedIndex) {
+            const question = questions[currentQuestionIndex];
+            answerOptions.querySelectorAll('button').forEach(b => b.disabled = true);
+            question.attemptedBy.push(currentPlayerIndex);
+
+            const isCorrect = selectedIndex === question.correctAnswerIndex;
+            if (isCorrect) players[currentPlayerIndex].score++;
+
+            feedbackMessage.textContent = isCorrect ? 'Correto! 🎉' : 'Errado!';
+            feedbackMessage.style.color = `var(--feedback-${isCorrect ? 'correct' : 'wrong'})`;
+            answerOptions.children[selectedIndex].style.backgroundColor = `var(--feedback-${isCorrect ? 'correct' : 'wrong'})`;
+            if (!isCorrect) answerOptions.children[question.correctAnswerIndex].style.opacity = '0.7';
+            
+            let nextAction;
+            if (isCorrect || question.attemptedBy.length >= players.length) {
+                if (!isCorrect) {
+                    feedbackMessage.textContent = 'Ninguém acertou! 😢';
+                    feedbackMessage.style.color = `var(--feedback-neutral)`;
+                }
+                nextAction = () => {
+                    currentQuestionIndex++;
+                    currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+                    displayCurrentQuestion();
+                };
+            } else {
+                nextAction = () => {
+                    do {
+                        currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+                    } while (question.attemptedBy.includes(currentPlayerIndex));
+                    displayCurrentQuestion();
+                };
+            }
+            setTimeout(() => { feedbackMessage.textContent = ''; updateScoreboard(); nextAction(); }, 2000);
+        }
+        
+        // --- FIM DE JOGO E REINÍCIO ---
+        function endGame() {
+            switchView('results-section');
+            winnerTitle.textContent = `O ${gameMode === 'individual' ? 'vencedor' : 'grupo vencedor'} é...`;
+            const maxScore = Math.max(...players.map(p => p.score));
+            const winners = players.filter(p => p.score === maxScore && maxScore > 0);
+            winnerAnnouncement.textContent = winners.length === 1 ? winners[0].name : (winners.length > 1 ? 'Empate!' : 'Sem vencedores!');
+            finalScores.innerHTML = [...players].sort((a,b) => b.score - a.score).map(p => 
+                `<div class="flex justify-between items-center bg-tertiary p-3 rounded-lg"><span class="font-semibold">${p.name}</span><span class="font-bold" style="color:var(--accent-primary)">${p.score} pontos</span></div>`
+            ).join('');
+        }
+
+        playAgainBtn.addEventListener('click', () => {
+            players = []; questions = []; currentQuestionIndex = 0; currentPlayerIndex = 0;
+            playerInputsContainer.innerHTML = ''; questionsContainer.innerHTML = '';
+            addPlayerBtn.disabled = false; addQuestionBtn.disabled = false;
+            switchView('mode-selection-section');
+        });
+        
+        window.onload = () => switchView('mode-selection-section');
+    </script>
+</body>
+</html>
